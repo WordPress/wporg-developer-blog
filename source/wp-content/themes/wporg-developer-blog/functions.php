@@ -11,6 +11,7 @@ add_filter( 'excerpt_length', __NAMESPACE__ . '\customize_excerpt_length', 10 );
 add_filter( 'render_block_core/search', __NAMESPACE__ . '\search_block_add_search_action', 10, 2 );
 add_filter( 'render_block_core/post-author-name', __NAMESPACE__ . '\author_name_block_update_link_to_profile_text', 9, 2 );
 add_filter( 'render_block_core/code', __NAMESPACE__ . '\code_block_add_line_breaks', 10, 1 );
+add_filter( 'wp_kses_allowed_html', __NAMESPACE__ . '\comment_allowed_html', 10, 2 );
 
 // Enable Jetpack opengraph by default so we can customize it.
 add_filter( 'jetpack_enable_open_graph', '__return_true' );
@@ -102,6 +103,26 @@ function code_block_add_line_breaks( $block_content ) {
 		"\n",
 		$block_content
 	);
+}
+
+/**
+ * Allow code blocks and lists in comments.
+ *
+ * @param array  $allowed_html The allowed HTML tags and attributes.
+ * @param string $context      The kses context.
+ * @return array The filtered allowed HTML.
+ */
+function comment_allowed_html( $allowed_html, $context ) {
+	if ( 'pre_comment_content' !== $context ) {
+		return $allowed_html;
+	}
+
+	$allowed_html['pre'] = array();
+	$allowed_html['ul']  = array();
+	$allowed_html['ol']  = array();
+	$allowed_html['li']  = array();
+
+	return $allowed_html;
 }
 
 /**
