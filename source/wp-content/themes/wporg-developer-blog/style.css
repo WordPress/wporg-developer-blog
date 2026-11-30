@@ -31,6 +31,17 @@ kbd {
 }
 
 /*
+ * Style code blocks in comments.
+ */
+
+.wp-block-comment-content pre {
+	background: var(--wp--preset--color--light-grey-2);
+	border-radius: var(--wp--custom--form--border--radius);
+	overflow-x: auto;
+	padding: var(--wp--preset--spacing--10);
+}
+
+/*
  * Remove text-decoration from linked footer headings.
  */
 
