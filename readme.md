@@ -8,33 +8,26 @@ This repository is home to the block theme that powers the [WordPress Developer 
 
 * Docker
 * Node/npm
-* Yarn
 * Composer
 
 ### Setup
 
-1. Set up repo dependencies.
+1. Install repo dependencies and generate tool configs.
 
     ```bash
-    yarn setup:tools
-    ```
-
-1. Build the assets. The theme can't be activated until this step is done.
-
-    ```bash
-    yarn workspaces run build
+    npm install && composer install && npm run setup:tools
     ```
 
 1. Start the local environment.
 
     ```bash
-    yarn wp-env start
+    npx wp-env start
     ```
 
 1. Run the setup script.
 
     ```bash
-    yarn setup:wp
+    npm run setup:wp
     ```
 
 1. Visit site at [localhost:8888](http://localhost:8888).
@@ -43,34 +36,34 @@ This repository is home to the block theme that powers the [WordPress Developer 
 
 ### Environment management
 
-These must be run in the project's root folder, _not_ in theme/plugin subfolders.
+These must be run in the project’s root folder, _not_ in theme/plugin subfolders.
 
 * Stop the environment.
 
     ```bash
-    yarn wp-env stop
+    npx wp-env stop
     ```
 
 * Restart the environment.
 
     ```bash
-    yarn wp-env start
+    npx wp-env start
     ```
 
 * SSH into docker container.
 
     ```bash
-    yarn wp-env run wordpress bash
+    npx wp-env run wordpress bash
     ```
 
 * Run wp-cli commands. Keep the wp-cli command in quotes so that the flags are passed correctly.
 
     ```bash
-    yarn wp-env run cli "post list --post_status=publish"
+    npx wp-env run cli "post list --post_status=publish"
     ```
 
 * Update composer dependencies and sync any `repo-tools` changes.
 
     ```bash
-    yarn update:tools
+    npm run update:tools
     ```

@@ -7,16 +7,12 @@
 	"private": true,
 	"dependencies": {},
 	"devDependencies": {
-		"@wordpress/env": "9.4.0",
-		"@wordpress/scripts": "27.3.0"
+		"@wordpress/env": "12.3.0"
 	},
 	"scripts": {
-		"setup:tools": "yarn && composer install && TEXTDOMAIN=wporg composer exec update-configs",
+		"setup:tools": "TEXTDOMAIN=wporg composer exec update-configs",
 		"setup:wp": "wp-env run cli bash env/setup.sh",
 		"update:tools": "composer update && TEXTDOMAIN=wporg composer exec update-configs",
 		"wp-env": "wp-env"
-	},
-	"workspaces": [
-		"source/wp-content/themes/wporg-developer-blog"
-	]
+	}
 }
