@@ -18,12 +18,6 @@ This repository is home to the block theme that powers the [WordPress Developer 
     npm install && composer install && npm run setup:tools
     ```
 
-1. Build the assets. The theme can’t be activated until this step is done.
-
-    ```bash
-    npm run build --workspaces --if-present
-    ```
-
 1. Start the local environment.
 
     ```bash
