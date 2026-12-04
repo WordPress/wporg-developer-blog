@@ -7,8 +7,7 @@
 	"private": true,
 	"dependencies": {},
 	"devDependencies": {
-		"@wordpress/env": "9.4.0",
-		"@wordpress/scripts": "27.3.0"
+		"@wordpress/env": "9.4.0"
 	},
 	"scripts": {
 		"setup:tools": "TEXTDOMAIN=wporg composer exec update-configs",
